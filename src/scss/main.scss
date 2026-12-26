@@ -1,0 +1,131 @@
+@use 'variables' as *;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: radial-gradient(circle at top center, $bg-glow 0%, $bg-dark 65%);
+  background-attachment: fixed;
+  color: $text-title;
+  min-height: 100vh;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 32px;
+  background: rgba(7, 9, 31, 0.85);
+  border-bottom: 1px solid $card-border;
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+
+  .logo {
+    font-size: 20px;
+    font-weight: 700;
+    color: $text-title;
+    letter-spacing: 0.5px;
+  }
+
+  .nav {
+    display: flex;
+    gap: 24px;
+
+    a {
+      text-decoration: none;
+      color: $text-body;
+      font-weight: 500;
+      transition: color 0.2s;
+
+      &:hover {
+        color: $text-accent;
+      }
+    }
+  }
+}
+
+.main-content {
+  padding: 36px 20px;
+}
+
+.page-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px;
+  background: $container-bg;
+  border: 1px solid $card-border;
+  border-radius: 18px;
+  box-shadow: 0 0 40px rgba(82, 113, 255, 0.12);
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.card {
+  background: $card-bg;
+  border: 1px solid $card-border;
+  border-radius: 12px;
+  padding: 20px;
+  backdrop-filter: blur(6px);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: rgba(82, 113, 255, 0.6);
+  }
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: $text-title;
+  margin-bottom: 10px;
+  line-height: 1.35;
+}
+
+.card-accent {
+  font-size: 13px;
+  color: $text-accent;
+  margin-bottom: 10px;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.card-text {
+  font-size: 13.5px;
+  color: $text-body;
+  line-height: 1.5;
+}
+
+.loading-text {
+  text-align: center;
+  padding: 60px 20px;
+  color: $text-body;
+  font-size: 18px;
+}
+&.active {
+  color: $text-accent;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+@media (max-width: 900px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
